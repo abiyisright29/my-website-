@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GET.WELL.SOON</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#000000;
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    font-family:Century Gothic;
+
+    color:rgb(109, 157, 197);
+}
+
+/* MAIN CONTAINER */
+
+.container{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* HUGE BACKGROUND TEXT */
+
+.background-text{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%, -50%)
+    scaleY(1.8);
+
+    font-size:12rem;
+
+    font-weight:900;
+
+    line-height:0.8;
+
+    letter-spacing:-10px;
+
+    text-align:center;
+
+    color:transparent;
+
+    -webkit-text-stroke:
+    1px rgb(43, 80, 105);
+
+    user-select:none;
+
+    z-index:1;
+
+    font-family:Impact, sans-serif;
+}
+
+/* IMAGE */
+
+.center-image{
+
+    position:relative;
+
+    width:180px;
+
+    z-index:5;
+
+    cursor:pointer;
+
+    transition:0.4s ease;
+
+    animation:float 4s ease-in-out infinite;
+
+    filter:
+    drop-shadow(0 0 20px rgb(131, 129, 129));
+}
+
+.center-image:hover{
+
+    transform:scale(1.05);
+}
+
+/* FLOATING EFFECT */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* SECOND PAGE */
+
+.second-page{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgb(43, 80, 105);
+
+    z-index:999;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    animation:fadeIn 0.5s ease;
+}
+
+/* PAGE CONTENT */
+
+.page-content{
+
+    text-align:center;
+}
+
+.page-content h2{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+    letter-spacing:5px;
+
+    color:white;
+}
+
+.page-content p{
+
+    margin:10px 0;
+
+    opacity:0.9;
+
+    font-size:1.1rem;
+
+    color:white;
+}
+
+/* BACK BUTTON */
+
+.back-button{
+
+    position:absolute;
+
+    top:30px;
+    left:30px;
+
+    background:none;
+
+    border:none;
+
+    color:rgb(109, 157, 197);
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    letter-spacing:2px;
+
+    transition:0.3s ease;
+}
+
+.back-button:hover{
+
+    opacity:0.5;
+}
+
+/* FADE */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="background-text">
+GET<br>
+WELL<br>
+SOON
+</h1>
+
+<img
+src="BLUE FLWRS.PNG"
+class="center-image"
+onclick="openPage()"
+>
+
+</div>
+
+<!-- SECOND PAGE -->
+
+<div id="secondPage" class="second-page">
+
+<button
+class="back-button"
+onclick="closePage()"
+>
+← BACK
+</button>
+
+<div class="page-content">
+
+<h2>SYSTEM STATUS</h2>
+
+<p>Patient currently recovering...</p>
+
+<p>Required treatment:</p>
+
+<p>• Rest</p>
+<p>• Water &</p>
+<p>• Me :></p>
+
+</div>
+
+</div>
+
+<script>
+
+function openPage(){
+
+    document
+    .getElementById("secondPage")
+    .style.display = "flex";
+}
+
+function closePage(){
+
+    document
+    .getElementById("secondPage")
+    .style.display = "none";
+}
+
+</script>
+
+</body>
+
+</html>
